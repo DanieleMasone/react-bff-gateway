@@ -166,6 +166,8 @@ Javadoc is written to `target/site/apidocs`. Generated coverage, Javadoc, OpenAP
 
 ## CI/CD and GitHub Pages
 
+The dedicated [CodeQL workflow](.github/workflows/codeql.yml) scans Java source and GitHub Actions workflows independently of the Maven and Pages pipeline. See the [quality guide](https://danielemasone.github.io/react-bff-gateway/user-guide/quality-and-troubleshooting.html#codeql-title) for scan triggers, findings, and limitations.
+
 `.github/workflows/ci.yml` runs on pull requests and pushes to `main`. It uses Java 21, Maven dependency caching, `mvn verify`, Javadoc generation, OpenAPI export from the running BFF, artifact uploads, and GitHub Pages deployment only after successful pushes to `main`.
 
 GitHub Pages is generated during CI from:

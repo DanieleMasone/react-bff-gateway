@@ -137,7 +137,11 @@ Keep the workflow simple: one build job for Maven checks and artifact preparatio
 
 When updating CI, re-check the official action documentation and keep major versions current instead of copying old examples.
 
+Keep checkout credentials ephemeral (`persist-credentials: false`). The build uses the working tree and does not run authenticated Git commands after checkout. Review workflow runs in the repository's Actions tab. Repository-level security settings and rulesets are owner-managed. Read-only dependency vulnerability alerts are compatible with manual dependency maintenance. Automatic security-update and version-update pull requests must stay disabled.
+
 Before changing Pages or Actions behavior, check current official GitHub documentation and avoid deprecated actions or warning-prone syntax.
+
+Keep CodeQL advanced setup in `.github/workflows/codeql.yml` independent of Maven and Pages. Use the standard queries and separate Java and Actions analyses. Java uses `build-mode: none` because the application has no complex generated implementations to extract from a build. Revisit this choice if generation is introduced or extraction diagnostics show missing coverage. Keep checkout credentials non-persistent and scope `contents: read` and `security-events: write` to the analysis job. Use pushes and pull requests targeting `main` plus manual dispatch. Do not add scheduled scans or enable default setup alongside this workflow.
 
 ## GitHub Pages Flow
 

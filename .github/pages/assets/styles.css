@@ -359,6 +359,10 @@ p {
 
 .section {
   margin-top: 72px;
+}
+
+.section,
+.doc-section > h2[id] {
   scroll-margin-top: 96px;
 }
 

@@ -84,6 +84,14 @@
         <p>Testcontainers is intentionally not used because the project has no database, broker, or containerized external dependency where it would add useful signal.</p>
       </section>
 
+      <section class="doc-section" aria-labelledby="codeql-title">
+        <h2 id="codeql-title">CodeQL and Dependency Alerts</h2>
+        <p>CodeQL looks for security issues in Java source and GitHub Actions workflows, including unsafe data flow and untrusted input in workflow steps. Java analysis reads source directly without running a Maven build.</p>
+        <p>The workflow runs on pushes to <code>main</code> and pull requests targeting <code>main</code>. Once the workflow is on the default branch, maintainers can also select <strong>Run workflow</strong> from the CodeQL workflow in the Actions tab. Scans have no schedule.</p>
+        <p>Use <a href="https://github.com/__REPOSITORY__/actions/workflows/codeql.yml">CodeQL workflow runs</a> to inspect execution errors and <a href="https://github.com/__REPOSITORY__/security/code-scanning">Code scanning</a> in the Security tab to review findings. A completed scan does not guarantee vulnerability-free code or validate JWT and downstream behavior at runtime.</p>
+        <p>Read-only GitHub dependency vulnerability alerts are recommended. They report known advisories for detected dependencies. The maintainer reviews and applies updates manually.</p>
+      </section>
+
       <section class="doc-section" aria-labelledby="coverage-title">
         <h2 id="coverage-title">Coverage</h2>
         <p>JaCoCo runs during <code>verify</code> and writes HTML to:</p>
