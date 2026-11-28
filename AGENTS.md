@@ -143,6 +143,8 @@ Before changing Pages or Actions behavior, check current official GitHub documen
 
 Keep CodeQL advanced setup in `.github/workflows/codeql.yml` independent of Maven and Pages. Use the standard queries and separate Java and Actions analyses. Java uses `build-mode: none` because the application has no complex generated implementations to extract from a build. Revisit this choice if generation is introduced or extraction diagnostics show missing coverage. Keep checkout credentials non-persistent and scope `contents: read` and `security-events: write` to the analysis job. Use pushes and pull requests targeting `main` plus manual dispatch. Do not add scheduled scans or enable default setup alongside this workflow.
 
+Before initializing Java CodeQL on Linux, make `mvnw` executable. The no-build extractor invokes the wrapper to resolve the Maven dependency classpath without compiling the application.
+
 ## GitHub Pages Flow
 
 The only manually maintained landing page is `.github/pages/index.html`.

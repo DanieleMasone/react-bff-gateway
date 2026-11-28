@@ -27,6 +27,10 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Make Maven Wrapper executable
+        if: matrix.language == 'java-kotlin'
+        run: chmod +x mvnw
+
       - name: Initialize CodeQL
         uses: github/codeql-action/init@v4
         with:
