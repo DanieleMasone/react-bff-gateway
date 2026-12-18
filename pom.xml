@@ -20,6 +20,7 @@
     <properties>
         <java.version>21</java.version>
         <archunit.version>1.5.1</archunit.version>
+        <enterprise-architecture-rules.version>1.0.0</enterprise-architecture-rules.version>
         <jacoco.version>0.8.15</jacoco.version>
         <mockwebserver.version>4.12.0</mockwebserver.version>
         <resilience4j.version>2.4.0</resilience4j.version>
@@ -114,6 +115,12 @@
             <groupId>com.tngtech.archunit</groupId>
             <artifactId>archunit-junit5</artifactId>
             <version>${archunit.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>io.github.danielemasone</groupId>
+            <artifactId>enterprise-architecture-rules</artifactId>
+            <version>${enterprise-architecture-rules.version}</version>
             <scope>test</scope>
         </dependency>
     </dependencies>

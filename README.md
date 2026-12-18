@@ -156,6 +156,8 @@ Detailed IntelliJ, Docker, JWT, Swagger, OpenAPI, and troubleshooting instructio
 
 The tests cover security behavior, dashboard aggregation, downstream HTTP success and failure cases, circuit-breaker fallbacks, DTO serialization, structured errors, OpenAPI metadata, Swagger availability in the documentation profile, and package boundaries.
 
+Architecture tests use Enterprise Architecture Rules 1.0.0 at Maven test scope with ArchUnit 1.5.1. The library enforces internal API boundaries and required packages. Native ArchUnit preserves the external API allowlist and the DTO record requirement. Run `./mvnw -B -ntp -Dtest=ArchitectureTest test` on Java 21. [Maven Central](https://central.sonatype.com/artifact/io.github.danielemasone/enterprise-architecture-rules/1.0.0) · [Architecture checks in the User Guide](https://danielemasone.github.io/react-bff-gateway/user-guide/quality-and-troubleshooting.html#architecture-title)
+
 Generate Javadoc locally:
 
 ```bash

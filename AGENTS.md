@@ -58,7 +58,7 @@ Do not split the project into fake microservices. The downstream user and produc
 
 ## Testing Expectations
 
-Use meaningful tests only. Current test tools are JUnit Jupiter, Spring Boot Test, WebTestClient, Reactor Test, MockWebServer, Spring Security Test, and ArchUnit. Tests using `mockJwt()` must use a context-bound WebTestClient (`MOCK` web environment); live-server tests use real HTTP and signed tokens instead.
+Use meaningful tests only. Current test tools include JUnit Jupiter, Spring Boot Test, WebTestClient, Reactor Test, MockWebServer, Spring Security Test, ArchUnit, and Enterprise Architecture Rules. Tests using `mockJwt()` must use a context-bound WebTestClient (`MOCK` web environment); live-server tests use real HTTP and signed tokens instead.
 
 Tests should cover:
 
@@ -77,6 +77,12 @@ Tests should cover:
 - local Swagger UI availability when documentation is enabled
 
 Do not add superficial tests just to raise coverage. Do not add Arquillian. Do not add Testcontainers unless a real external runtime dependency is introduced.
+
+Run the architecture checks with `./mvnw -B -ntp -Dtest=ArchitectureTest test`. Keep the import scoped to production classes under `com.dani.bff`.
+
+- Enterprise Architecture Rules (`io.github.danielemasone:enterprise-architecture-rules:1.0.0`) is a test dependency. It limits internal API destinations to `api`, `config`, `dto`, `error`, and `service` under `com.dani.bff`, and forbids direct dependencies from `..service..` or `..gateway..` to `..api..`. The latter selector includes referenced types outside the application. Each required selector must independently match an explicitly imported production class.
+- Native ArchUnit keeps the external API allowlist, limits same-package API dependencies to the approved internal destinations, and requires DTO classes to be records. Preserve the generic `..api..`, `..service..`, `..gateway..`, and `..dto..` selectors when changing the rules.
+- Review updates manually against Java 21 and the effective ArchUnit version (currently 1.5.1). Static bytecode checks cover direct references and cannot establish runtime wiring or reflective lookups by name. See the [versioned library guide](https://github.com/DanieleMasone/enterprise-architecture-rules/blob/v1.0.0/docs/user-guide.md#internal-allowlists-and-the-bff).
 
 ## Coverage and Javadoc
 
