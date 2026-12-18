@@ -79,9 +79,23 @@
           <li>dashboard aggregation and downstream success/failure behavior</li>
           <li>circuit-breaker open-state behavior</li>
           <li>DTO serialization and structured error responses</li>
-          <li>package boundaries with ArchUnit</li>
+          <li>package boundaries and DTO record types</li>
         </ul>
         <p>Testcontainers is intentionally not used because the project has no database, broker, or containerized external dependency where it would add useful signal.</p>
+      </section>
+
+      <section class="doc-section" aria-labelledby="architecture-title">
+        <h2 id="architecture-title">Architecture Tests</h2>
+        <p>Run the architecture checks on Java 21:</p>
+        <pre class="code-block"><code>./mvnw -B -ntp -Dtest=ArchitectureTest test</code></pre>
+        <p><code>ArchitectureTest</code> imports production classes under <code>com.dani.bff</code>. Enterprise Architecture Rules (<code>io.github.danielemasone:enterprise-architecture-rules:1.0.0</code>) runs at Maven test scope with ArchUnit 1.5.1.</p>
+        <ul>
+          <li>The library allows direct dependencies from packages matching <code>..api..</code> to the BFF's <code>api</code>, <code>config</code>, <code>dto</code>, <code>error</code>, and <code>service</code> package trees. It also forbids direct dependencies from <code>..service..</code> or <code>..gateway..</code> to <code>..api..</code>, including referenced types outside the BFF.</li>
+          <li>Every required selector must independently match an explicitly imported production class. If a package is reported missing, check its name and the ArchUnit import scope.</li>
+          <li>Native ArchUnit allows external API dependencies only from <code>java..</code>, <code>org.springframework..</code>, <code>reactor..</code>, and <code>io.swagger.v3.oas.annotations..</code>. It also restricts same-package API dependencies to the approved internal destinations and requires every class matching <code>..dto..</code> to be a Java record.</li>
+        </ul>
+        <p>These checks use direct bytecode references. Runtime dependency injection, reflective lookups by name, and configuration-driven routing require behavioral tests. Review library upgrades manually against Java 21 and the resolved ArchUnit version, then run <code>./mvnw -B -ntp clean verify</code>.</p>
+        <p><a href="https://github.com/DanieleMasone/enterprise-architecture-rules">Library repository</a> · <a href="https://central.sonatype.com/artifact/io.github.danielemasone/enterprise-architecture-rules/1.0.0">Maven Central</a> · <a href="https://github.com/DanieleMasone/enterprise-architecture-rules/blob/v1.0.0/docs/user-guide.md#internal-allowlists-and-the-bff">Version 1.0.0 User Guide</a></p>
       </section>
 
       <section class="doc-section" aria-labelledby="codeql-title">
